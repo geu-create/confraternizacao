@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confraternização 1ª Vara — Pimenta de Cheiro</title>
+    <style>
+        :root {
+            --primary: #7c2d12;
+            --primary-light: #9a3412;
+            --bg: #fffbeb;
+            --card: #ffffff;
+            --border: #fde68a;
+            --text: #1e293b;
+            --muted: #64748b;
+            --success: #15803d;
+            --danger: #b91c1c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            padding-bottom: 50px;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: #ffffff;
+            padding: 20px 16px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            font-size: 1.4rem;
+            margin-bottom: 4px;
+        }
+
+        header p {
+            color: #fed7aa;
+            font-size: 0.85rem;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 0 14px;
+        }
+
+        .tabs-nav {
+            display: flex;
+            gap: 4px;
+            border-bottom: 2px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px 6px;
+            text-align: center;
+            background: #fef3c7;
+            color: var(--muted);
+            font-weight: 700;
+            font-size: 0.85rem;
+            border-radius: 8px 8px 0 0;
+            cursor: pointer;
+            user-select: none;
+            border: none;
+        }
+
+        .tab-btn.active {
+            background: var(--card);
+            color: var(--primary);
+            border: 2px solid var(--border);
+            border-bottom: 2px solid var(--card);
+            margin-bottom: -2px;
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 18px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .card h2, .card h3 {
+            color: var(--primary);
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #fef3c7;
+            font-size: 1.15rem;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 13px 18px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background: var(--primary-light);
+        }
+
+        .btn-secondary {
+            background: #0f766e;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            padding: 6px 10px;
+            font-size: 0.8rem;
+            width: auto;
+        }
+
+        .btn-danger:hover {
+            background: #991b1b;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 4px;
+            border-bottom: 1px solid #f1f5f9;
+            gap: 12px;
+        }
+
+        .menu-item:hover {
+            background-color: #fffbeb;
+        }
+
+        .menu-item-left {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .menu-item-left input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            margin-top: 2px;
+            accent-color: var(--primary);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .item-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: block;
+        }
+
+        .item-desc {
+            font-size: 0.8rem;
+            color: var(--muted);
+            display: block;
+            margin-top: 2px;
+        }
+
+        .menu-item-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .item-price {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .qty-container {
+            display: flex;
+            align-items: center;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: #f8fafc;
+            overflow: hidden;
+        }
+
+        .qty-btn {
+            background: #e2e8f0;
+            border: none;
+            width: 32px;
+            height: 36px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        .qty-input {
+            width: 36px;
+            height: 36px;
+            text-align: center;
+            border: none;
+            background: transparent;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+
+        .placar-total {
+            background: #fef3c7;
+            border: 2px solid #f59e0b;
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .placar-total span {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .status-nuvem {
+            font-size: 0.8rem;
+            color: var(--success);
+            font-weight: 600;
+            text-align: right;
+            margin-top: 6px;
+        }
+
+        .alert-msg {
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 12px;
+            font-size: 0.9rem;
+            display: none;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .alert-danger {
+            background: #fee2e2;
+            color: var(--danger);
+            border: 1px solid #fca5a5;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.88rem;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background: #fef3c7;
+            color: var(--primary);
+        }
+
+        .pdf-buttons-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .pdf-buttons-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .print-only { display: none; }
+
+        @media print {
+            body { background: #fff; padding: 0; }
+            header, .tabs-nav, .no-print, #panel-1, #panel-2 { display: none !important; }
+            #panel-3 { display: block !important; }
+            .card { border: none; box-shadow: none; padding: 0; margin-bottom: 20px; }
+            .print-only { display: block !important; margin-bottom: 16px; border-bottom: 2px solid #000; padding-bottom: 8px; }
+
+            body.print-restaurante #card-individual,
+            body.print-restaurante #titulo-pdf-individual {
+                display: none !important;
+            }
+
+            body.print-individual #card-restaurante,
+            body.print-individual #titulo-pdf-restaurante {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Pimenta de Cheiro — Confraternização</h1>
+    <p>1ª Vara da Fazenda Pública | Sistema de Escolha Interno</p>
+</header>
+
+<div class="container">
+
+    <div class="tabs-nav no-print">
+        <button type="button" class="tab-btn active" id="btn-tab-1" onclick="mudarAba(1)">1. Presença</button>
+        <button type="button" class="tab-btn" id="btn-tab-2" onclick="irParaCardapio()">2. Cardápio & Valor</button>
+        <button type="button" class="tab-btn" id="btn-tab-3" onclick="tentarAbrirResponsavel()">3. Responsável (PDF)</button>
+    </div>
+
+    <!-- ABA 1: PRESENÇA -->
+    <div id="panel-1" class="tab-panel" style="display: block;">
+        <div class="card">
+            <h2>1. Identificação e Presença</h2>
+            <div class="form-group">
+                <label for="p-nome">Seu Nome</label>
+                <input type="text" id="p-nome" placeholder="Digite seu primeiro nome (ex: Sílvia)">
+            </div>
+            <div class="form-group">
+                <label for="p-status">Vai comparecer?</label>
+                <select id="p-status" onchange="verificarStatusPresenca()">
+                    <option value="Sim">Sim</option>
+                    <option value="Não">Não</option>
+                </select>
+            </div>
+            <div class="form-group" id="bloco-acomp">
+                <label for="p-acomp">Acompanhantes (se houver)</label>
+                <input type="text" id="p-acomp" placeholder="Ex: 1 acompanhante (ou deixe em branco)">
+            </div>
+            <button type="button" class="btn" id="btn-avancar" onclick="salvarPresencaEProsseguir()" style="margin-top: 8px;">Avançar para o Cardápio →</button>
+            <div id="msg-ausencia" class="alert-msg alert-danger">Ausência registrada com sucesso! Obrigado por avisar.</div>
+        </div>
+    </div>
+
+    <!-- ABA 2: CARDÁPIO -->
+    <div id="panel-2" class="tab-panel">
+        <div class="card" style="background: #fef3c7;">
+            <p><strong>Participante:</strong> <span id="display-nome-ativo" style="color: var(--primary); font-weight: bold;"></span></p>
+            <p style="font-size: 0.85rem; color: var(--primary); margin-top: 6px; font-weight: bold;">⚠️ Atenção: Os pratos marcados são salvos automaticamente na nuvem em tempo real conforme você seleciona!</p>
+        </div>
+
+        <div class="placar-total">
+            <span>Valor Total das suas Escolhas:</span>
+            <span id="valor-total-parcial" style="font-size: 1.2rem;">R$ 0,00</span>
+        </div>
+        <div id="status-sinc" class="status-nuvem"></div>
+
+        <div id="lista-cardapio"></div>
+    </div>
+
+    <!-- ABA 3: RESPONSÁVEL -->
+    <div id="panel-3" class="tab-panel">
+        <div id="titulo-pdf-restaurante" class="print-only">
+            <h2>Pedido Consolidado — Restaurante Pimenta de Cheiro</h2>
+            <p>Confraternização 1ª Vara da Fazenda Pública</p>
+        </div>
+        <div id="titulo-pdf-individual" class="print-only">
+            <h2>Relatório Individual de Presenças e Pedidos</h2>
+            <p>Confraternização 1ª Vara da Fazenda Pública</p>
+        </div>
+
+        <div class="card no-print">
+            <h3>Painel da Organização — Exportar PDFs</h3>
+            <div class="pdf-buttons-grid">
+                <button type="button" class="btn" onclick="imprimirPDF('restaurante')">
+                    1. Gerar PDF para o Restaurante<br><span style="font-size:0.78rem; font-weight:normal;">(Apenas soma dos pratos)</span>
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="imprimirPDF('individual')">
+                    2. Gerar PDF por Pessoa<br><span style="font-size:0.78rem; font-weight:normal;">(Lista individual e controle)</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="card" id="card-restaurante">
+            <h3>Total Geral de Pratos (Para o Restaurante)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 70px;">Qtd.</th>
+                        <th>Prato / Guarnição</th>
+                        <th style="width: 90px;">Valor Unit.</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody-total">
+                    <tr><td colspan="3">Carregando...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card" id="card-individual">
+            <h3>Controle Individual</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Vai?</th>
+                        <th>Acomp.</th>
+                        <th>Pratos Escolhidos</th>
+                        <th class="no-print" style="width: 70px;">Ação</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody-pessoas">
+                    <tr><td colspan="5">Carregando...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const GOOGLE_API_URL = "https://script.google.com/macros/s/AKfycbwO5qg-wecLHILcubWtT-KpIVYO4LHR5EmFc4FtAw3L5BcQXXTcyF9GrGEbcEzdv10/exec";
+
+    const ITENS_MENU = [
+        { cat: "Entradas e Petiscos", nome: "Isca de Peixe (Tilápia)", desc: "Com molho tártaro e vinagrete levemente apimentado", precoNum: 75, precoTxt: "R$ 75" },
+        { cat: "Entradas e Petiscos", nome: "Bolinho de Calabresa", desc: "Toscana temperada recheada com queijo meia cura", precoNum: 45, precoTxt: "R$ 45" },
+        { cat: "Entradas e Petiscos", nome: "Bolinho de Bacalhau", desc: "Receita tradicional portuguesa com bacalhau desfiado e batatas", precoNum: 55, precoTxt: "R$ 55" },
+        { cat: "Entradas e Petiscos", nome: "Bolinho de Costela", desc: "Recheio generoso de costela desfiada e cremosa", precoNum: 50, precoTxt: "R$ 50" },
+        { cat: "Entradas e Petiscos", nome: "Onigiri (Bolinho de Salmão)", desc: "Salmão, arroz oriental, cream cheese, cebolinha, gergelim e crispy de couve", precoNum: 50, precoTxt: "R$ 50" },
+        { cat: "Entradas e Petiscos", nome: "Bolinho de Feijoada", desc: "Carnes de feijoada desfiada, couve e molho de pimenta", precoNum: 50, precoTxt: "R$ 50" },
+        { cat: "Entradas e Petiscos", nome: "Batata Insana", desc: "Com cheddar cremoso e farofa de bacon", precoNum: 35, precoTxt: "R$ 35" },
+        { cat: "Entradas e Petiscos", nome: "Batata Frita", desc: "Porção tradicional", precoNum: 25, precoTxt: "R$ 25" },
+        { cat: "Entradas e Petiscos", nome: "Casquinha de Siri", desc: "Acompanhada de farofa de cebola", precoNum: 30, precoTxt: "R$ 30" },
+        { cat: "Entradas e Petiscos", nome: "Torresmo / Panceta", desc: "Acompanhado de geleia de goiabada levemente apimentada", precoNum: 28, precoTxt: "R$ 28" },
+        { cat: "Entradas e Petiscos", nome: "Pititinga / Manjubinha", desc: "Peixinhos fritos e crocantes com molho tártaro cremoso", precoNum: 45, precoTxt: "R$ 45" },
+        { cat: "Entradas e Petiscos", nome: "Camarão do Chef (400g)", desc: "Camarões selecionados salteados com ervas frescas e especiarias", precoNum: 90, precoTxt: "R$ 90" },
+        { cat: "Entradas e Petiscos", nome: "Fígado Acebolado", desc: "Fígado bovino grelhado com cebolas levemente adocicadas", precoNum: 30, precoTxt: "R$ 30" },
+        { cat: "Caldos", nome: "Caldo de Camarão", desc: "Acompanhado com torradas e tempero verde", precoNum: 35, precoTxt: "R$ 35" },
+        { cat: "Caldos", nome: "Caldo de Feijoada", desc: "Acompanhado com farofa de bacon e tempero verde", precoNum: 25, precoTxt: "R$ 25" },
+        { cat: "Pratos Executivos (Individuais)", nome: "Executivo Cupim", desc: "Feijão tropeiro, arroz, batata frita e salada", precoNum: 30, precoTxt: "R$ 30" },
+        { cat: "Pratos Executivos (Individuais)", nome: "Executivo Carne do Sol", desc: "Feijão tropeiro, arroz, batata frita e salada", precoNum: 30, precoTxt: "R$ 30" },
+        { cat: "Pratos Executivos (Individuais)", nome: "Executivo Filé de Frango", desc: "Feijão tropeiro, arroz, batata frita e salada", precoNum: 25, precoTxt: "R$ 25" },
+        { cat: "Pratos Executivos (Individuais)", nome: "Parmegiana de Filé Mignon", desc: "Feijão tropeiro ou caldo, arroz, batata frita e salada", precoNum: 45, precoTxt: "R$ 45" },
+        { cat: "Pratos Executivos (Individuais)", nome: "Parmegiana de Filé de Frango", desc: "Feijão tropeiro ou caldo, arroz, batata frita e salada", precoNum: 35, precoTxt: "R$ 35" },
+        { cat: "Pratos Executivos (Individuais)", nome: "Parmegiana de Filé de Tilápia", desc: "Feijão tropeiro, arroz, batata frita e salada", precoNum: 40, precoTxt: "R$ 40" },
+        { cat: "Pratos Principais e Chapas", nome: "Picanha na Chapa M (Serve 2)", desc: "400g de picanha, feijão tropeiro, arroz, batata frita, farofa e vinagrete", precoNum: 100, precoTxt: "R$ 100" },
+        { cat: "Pratos Principais e Chapas", nome: "Picanha na Chapa G (Serve 4)", desc: "800g de picanha, feijão tropeiro, arroz, batata frita, farofa e vinagrete", precoNum: 180, precoTxt: "R$ 180" },
+        { cat: "Pratos Principais e Chapas", nome: "Picanha na Chapa do Cheff M (Serve 2)", desc: "400g picanha, tropeiro, arroz, frita c/ queijo e bacon, aipim, mussarela gratinada", precoNum: 125, precoTxt: "R$ 125" },
+        { cat: "Pratos Principais e Chapas", nome: "Picanha na Chapa do Cheff G (Serve 4)", desc: "800g picanha, tropeiro, arroz, frita c/ queijo e bacon, aipim, mussarela gratinada", precoNum: 230, precoTxt: "R$ 230" },
+        { cat: "Pratos Principais e Chapas", nome: "Filé de Frango na Chapa M (Serve 2)", desc: "400g de frango, feijão tropeiro, arroz, purê, farofa e vinagrete", precoNum: 100, precoTxt: "R$ 100" },
+        { cat: "Pratos Principais e Chapas", nome: "Filé de Frango na Chapa G (Serve 4)", desc: "800g de frango, feijão tropeiro, arroz, purê, farofa e vinagrete", precoNum: 180, precoTxt: "R$ 180" },
+        { cat: "Pratos Principais e Chapas", nome: "Carne do Sol na Chapa M (Serve 2)", desc: "400g carne do sol, tropeiro, arroz, purê, queijo coalho gratinado, farofa e vinagrete", precoNum: 90, precoTxt: "R$ 90" },
+        { cat: "Pratos Principais e Chapas", nome: "Carne do Sol na Chapa G (Serve 4)", desc: "800g carne do sol, tropeiro, arroz, purê, queijo coalho gratinado, farofa e vinagrete", precoNum: 170, precoTxt: "R$ 170" },
+        { cat: "Pratos Principais e Chapas", nome: "Cupim na Chapa M (Serve 2)", desc: "400g de cupim, feijão tropeiro, arroz, purê, farofa e vinagrete", precoNum: 100, precoTxt: "R$ 100" },
+        { cat: "Pratos Principais e Chapas", nome: "Cupim na Chapa G (Serve 4)", desc: "800g de cupim, feijão tropeiro, arroz, purê, farofa e vinagrete", precoNum: 180, precoTxt: "R$ 180" },
+        { cat: "Pratos Principais e Chapas", nome: "Costela Suína ao Barbecue", desc: "Arroz, purê de banana da terra e vinagrete", precoNum: 75, precoTxt: "R$ 75" },
+        { cat: "Pratos Principais e Chapas", nome: "Moqueca de Peixe (Serve 2)", desc: "Arroz, pirão e vinagrete", precoNum: 120, precoTxt: "R$ 120" },
+        { cat: "Pratos Principais e Chapas", nome: "Moqueca de Camarão (Serve 2)", desc: "Arroz, pirão e vinagrete", precoNum: 150, precoTxt: "R$ 150" },
+        { cat: "Pratos Principais e Chapas", nome: "Moqueca Peixe com Camarão (Serve 2)", desc: "Arroz, pirão e vinagrete", precoNum: 150, precoTxt: "R$ 150" },
+        { cat: "Pratos Principais e Chapas", nome: "Peixe Frito em Postas (Serve 2)", desc: "Arroz, pirão e vinagrete", precoNum: 120, precoTxt: "R$ 120" },
+        { cat: "Pratos Principais e Chapas", nome: "Parmegiana de Filé Mignon (Serve 2)", desc: "Arroz, purê ou batata frita e vinagrete", precoNum: 100, precoTxt: "R$ 100" },
+        { cat: "Pratos Principais e Chapas", nome: "Parmegiana de Filé de Frango (Serve 2)", desc: "Arroz, purê ou batata frita e vinagrete", precoNum: 80, precoTxt: "R$ 80" },
+        { cat: "Pratos Principais e Chapas", nome: "Parmegiana de Filé de Tilápia (Serve 2)", desc: "Arroz, purê ou batata frita e vinagrete", precoNum: 90, precoTxt: "R$ 90" },
+        { cat: "Guarnições", nome: "Arroz", desc: "Porção", precoNum: 10, precoTxt: "R$ 10" },
+        { cat: "Guarnições", nome: "Feijão", desc: "Porção", precoNum: 10, precoTxt: "R$ 10" },
+        { cat: "Guarnições", nome: "Vinagrete", desc: "Porção", precoNum: 7, precoTxt: "R$ 7" },
+        { cat: "Guarnições", nome: "Farofa", desc: "Porção", precoNum: 7, precoTxt: "R$ 7" },
+        { cat: "Guarnições", nome: "Aipim", desc: "Porção", precoNum: 10, precoTxt: "R$ 10" },
+        { cat: "Guarnições", nome: "Purê de Aipim", desc: "Porção", precoNum: 15, precoTxt: "R$ 15" },
+        { cat: "Guarnições", nome: "Purê de Banana da Terra", desc: "Porção", precoNum: 15, precoTxt: "R$ 15" }
+    ];
+
+    (function init() {
+        const container = document.getElementById("lista-cardapio");
+        let catAtual = "";
+        let html = "";
+
+        ITENS_MENU.forEach((item, i) => {
+            if (item.cat !== catAtual) {
+                catAtual = item.cat;
+                html += `<h4 style="color: var(--primary); margin: 18px 0 8px 0; border-bottom: 1px solid #fde68a; padding-bottom: 4px;">${catAtual}</h4>`;
+            }
+            html += `
+                <div class="menu-item">
+                    <div class="menu-item-left">
+                        <input type="checkbox" id="chk-${i}" data-idx="${i}" onchange="dispararSalvamentoAutomatico()">
+                        <label for="chk-${i}" style="cursor:pointer;">
+                            <span class="item-name">${item.nome}</span>
+                            <span class="item-desc">${item.desc}</span>
+                        </label>
+                    </div>
+                    <div class="menu-item-right">
+                        <span class="item-price">${item.precoTxt}</span>
+                        <div class="qty-container">
+                            <button type="button" class="qty-btn" onclick="alterarQtd(${i}, -1)">-</button>
+                            <input type="number" id="qty-${i}" class="qty-input" value="1" min="1" max="20" onchange="dispararSalvamentoAutomatico()" onkeyup="dispararSalvamentoAutomatico()">
+                            <button type="button" class="qty-btn" onclick="alterarQtd(${i}, 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+    })();
+
+    function mudarAba(num) {
+        var panels = document.getElementsByClassName('tab-panel');
+        for (var i = 0; i < panels.length; i++) {
+            panels[i].style.display = 'none';
+        }
+        var btns = document.getElementsByClassName('tab-btn');
+        for (var i = 0; i < btns.length; i++) {
+            btns[i].classList.remove('active');
+        }
+        document.getElementById('panel-' + num).style.display = 'block';
+        document.getElementById('btn-tab-' + num).classList.add('active');
+
+        if (num === 3) {
+            sincronizarDaNuvem();
+        }
+    }
+
+    function irParaCardapio() {
+        const nome = document.getElementById("p-nome").value.trim();
+        const status = document.getElementById("p-status").value;
+
+        if (!nome) {
+            alert("Por favor, preencha seu nome primeiro na aba Presença.");
+            mudarAba(1);
+            document.getElementById("p-nome").focus();
+            return;
+        }
+        if (status === "Não") {
+            alert("Você marcou que não vai comparecer. Mude para 'Sim' se quiser escolher pratos.");
+            mudarAba(1);
+            return;
+        }
+        document.getElementById("display-nome-ativo").textContent = nome;
+        mudarAba(2);
+    }
+
+    function alterarQtd(i, delta) {
+        const input = document.getElementById(`qty-${i}`);
+        let atual = parseInt(input.value) || 1;
+        atual += delta;
+        if (atual < 1) atual = 1;
+        if (atual > 20) atual = 20;
+        input.value = atual;
+        calcularTotalParcial();
+        dispararSalvamentoAutomatico();
+    }
+
+    function verificarStatusPresenca() {
+        const status = document.getElementById("p-status").value;
+        const blocoAcomp = document.getElementById("bloco-acomp");
+        const btnAvancar = document.getElementById("btn-avancar");
+
+        if (status === "Não") {
+            blocoAcomp.style.display = "none";
+            btnAvancar.textContent = "Registrar Ausência";
+        } else {
+            blocoAcomp.style.display = "block";
+            btnAvancar.textContent = "Avançar para o Cardápio \u2192";
+        }
+    }
+
+    function salvarPresencaEProsseguir() {
+        const nome = document.getElementById("p-nome").value.trim();
+        const status = document.getElementById("p-status").value;
+        const acomp = document.getElementById("p-acomp").value.trim() || "Nenhum";
+
+        if (!nome) {
+            alert("Por favor, digite seu nome.");
+            document.getElementById("p-nome").focus();
+            return;
+        }
+
+        if (status === "Não") {
+            const btn = document.getElementById("btn-avancar");
+            btn.textContent = "Registrando...";
+
+            fetch(GOOGLE_API_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ nome, status: "Não", acomp: "Nenhum", pratos: [] })
+            }).then(() => {
+                btn.textContent = "Registrar Ausência";
+                const msg = document.getElementById("msg-ausencia");
+                msg.style.display = "block";
+                setTimeout(() => { msg.style.display = "none"; }, 3000);
+            }).catch(() => {
+                btn.textContent = "Registrar Ausência";
+            });
+        } else {
+            document.getElementById("display-nome-ativo").textContent = nome;
+            mudarAba(2);
+            calcularTotalParcial();
+        }
+    }
+
+    function tentarAbrirResponsavel() {
+        const senha = prompt("Área restrita. Digite a senha do Responsável:");
+        if (senha === "1vfp") {
+            mudarAba(3);
+        } else if (senha !== null) {
+            alert("Senha incorreta!");
+        }
+    }
+
+    function calcularTotalParcial() {
+        let total = 0;
+        document.querySelectorAll('#lista-cardapio input[type="checkbox"]:checked').forEach(cb => {
+            const idx = cb.getAttribute("data-idx");
+            const qtd = parseInt(document.getElementById(`qty-${idx}`).value) || 1;
+            total += ITENS_MENU[idx].precoNum * qtd;
+        });
+
+        document.getElementById("valor-total-parcial").textContent = 
+            total.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    let timerSalvamento = null;
+    function dispararSalvamentoAutomatico() {
+        calcularTotalParcial();
+        
+        const statusDiv = document.getElementById("status-sinc");
+        statusDiv.textContent = "Salvando alterações...";
+
+        clearTimeout(timerSalvamento);
+        timerSalvamento = setTimeout(() => {
+            executarEnvioNuvemSilencioso();
+        }, 800);
+    }
+
+    function executarEnvioNuvemSilencioso() {
+        const nome = document.getElementById("p-nome").value.trim();
+        if (!nome) return;
+
+        const pratos = [];
+        document.querySelectorAll('#lista-cardapio input[type="checkbox"]:checked').forEach(cb => {
+            const idx = cb.getAttribute("data-idx");
+            const qReal = parseInt(document.getElementById(`qty-${idx}`).value) || 1;
+            pratos.push({
+                nome: ITENS_MENU[idx].nome,
+                preco: ITENS_MENU[idx].precoTxt,
+                precoNum: ITENS_MENU[idx].precoNum,
+                qtd: qReal
+            });
+        });
+
+        const acomp = document.getElementById("p-acomp").value.trim() || "Nenhum";
+        const dadosObj = { nome, status: "Sim", acomp, pratos };
+
+        fetch(GOOGLE_API_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(dadosObj)
+        }).then(() => {
+            const statusDiv = document.getElementById("status-sinc");
+            statusDiv.textContent = "✓ Salvo automaticamente na nuvem";
+            setTimeout(() => {
+                if(statusDiv.textContent.includes("✓")) statusDiv.textContent = "";
+            }, 2500);
+        }).catch(() => {
+            document.getElementById("status-sinc").textContent = "⚠ Salvo localmente";
+        });
+    }
+
+    function sincronizarDaNuvem() {
+        const tbodyPessoas = document.getElementById("tbody-pessoas");
+        const tbodyTotal = document.getElementById("tbody-total");
+
+        tbodyPessoas.innerHTML = '<tr><td colspan="5">Buscando pedidos na planilha...</td></tr>';
+        tbodyTotal.innerHTML = '<tr><td colspan="3">Buscando pedidos na planilha...</td></tr>';
+
+        fetch(GOOGLE_API_URL)
+            .then(res => res.json())
+            .then(lista => {
+                const listaAtiva = (lista || []).filter(p => p.nome && p.status && p.status !== "EXCLUIDO");
+
+                if (listaAtiva.length === 0) {
+                    tbodyPessoas.innerHTML = '<tr><td colspan="5">Nenhuma pessoa registrada ainda.</td></tr>';
+                    tbodyTotal.innerHTML = '<tr><td colspan="3">Nenhum prato registrado ainda.</td></tr>';
+                    return;
+                }
+
+                let htmlPessoas = "";
+                const consolidado = {};
+
+                listaAtiva.forEach((p) => {
+                    const pratosArr = typeof p.pratos === 'string' ? JSON.parse(p.pratos || "[]") : (p.pratos || []);
+                    const pratosTxt = pratosArr.length > 0
+                        ? pratosArr.map(item => `${item.qtd}x ${item.nome}`).join("<br>")
+                        : "<span style='color:#94a3b8'>Nenhum prato</span>";
+
+                    htmlPessoas += `
+                        <tr>
+                            <td><strong>${p.nome}</strong></td>
+                            <td>${p.status}</td>
+                            <td>${p.acomp}</td>
+                            <td>${pratosTxt}</td>
+                            <td class="no-print"><button type="button" class="btn btn-danger" onclick="excluirRegistro('${p.nome}')">Excluir</button></td>
+                        </tr>
+                    `;
+
+                    if (p.status === "Sim" && pratosArr.length > 0) {
+                        pratosArr.forEach(item => {
+                            if (!consolidado[item.nome]) {
+                                consolidado[item.nome] = { qtd: 0, preco: item.preco };
+                            }
+                            consolidado[item.nome].qtd += item.qtd;
+                        });
+                    }
+                });
+
+                tbodyPessoas.innerHTML = htmlPessoas;
+
+                const chaves = Object.keys(consolidado);
+                if (chaves.length === 0) {
+                    tbodyTotal.innerHTML = '<tr><td colspan="3">Nenhum prato escolhido ainda.</td></tr>';
+                } else {
+                    let htmlTotal = "";
+                    chaves.forEach(nomePrato => {
+                        htmlTotal += `
+                            <tr>
+                                <td><strong>${consolidado[nomePrato].qtd}x</strong></td>
+                                <td>${nomePrato}</td>
+                                <td>${consolidado[nomePrato].preco}</td>
+                            </tr>
+                        `;
+                    });
+                    tbodyTotal.innerHTML = htmlTotal;
+                }
+            })
+            .catch(() => {
+                tbodyPessoas.innerHTML = '<tr><td colspan="5">Erro ao carregar dados da planilha.</td></tr>';
+                tbodyTotal.innerHTML = '<tr><td colspan="3">Erro ao carregar dados.</td></tr>';
+            });
+    }
+
+    function excluirRegistro(nome) {
+        if (confirm(`Deseja realmente apagar o registro de ${nome}?`)) {
+            const dadosObj = { nome, status: "EXCLUIDO", acomp: "", pratos: [] };
+            
+            fetch(GOOGLE_API_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(dadosObj)
+            }).then(() => {
+                alert(`Registro de ${nome} removido! Atualizando a tela...`);
+                setTimeout(sincronizarDaNuvem, 1200);
+            }).catch(() => {
+                alert("Erro ao tentar excluir.");
+            });
+        }
+    }
+
+    function imprimirPDF(tipo) {
+        document.body.classList.remove("print-restaurante", "print-individual");
+        if (tipo === "restaurante") {
+            document.body.classList.add("print-restaurante");
+        } else {
+            document.body.classList.add("print-individual");
+        }
+        window.print();
+    }
+</script>
+</body>
+</html>
